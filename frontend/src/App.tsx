@@ -46,7 +46,9 @@ export default function App() {
   useEffect(() => {
     fetch('/api/health').then(r => r.json()).then(d => setModel(d.model)).catch(() => setModel(''))
   }, [])
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), [turns])
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [turns])
 
   async function send(text: string) {
     const msg = text.trim()

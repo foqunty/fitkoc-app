@@ -36,6 +36,15 @@ The tool code gives the same results as the tools used to build the training dat
 
 Requirements: [Ollama](https://ollama.com), Python 3.11+, Node 20+.
 
+**Quick start** — one command builds the UI and serves UI + API on http://localhost:8000:
+
+```bash
+./start.sh            # local
+./start.sh --share    # also prints a temporary public link (Cloudflare quick tunnel, no account)
+```
+
+Step by step:
+
 ```bash
 # 1. the fine-tuned model (≈2.5 GB)
 ollama pull hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M

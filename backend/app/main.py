@@ -1,10 +1,13 @@
 """FitKoç API: UI -> this API -> fine-tuned model (Ollama) <-> tools (SQLite)."""
 import json
 import logging
+import os
 import time
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import llm
@@ -12,7 +15,9 @@ from .db import SEED, connect
 from .tools import Tools
 
 app = FastAPI(title="FitKoç API")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+# the dev UI and the portfolio site (foqunty.github.io) may call the API from another origin
+ORIGINS = os.environ.get("FITKOC_ORIGINS", "http://localhost:5173,https://foqunty.github.io").split(",")
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 con = connect()
 tools = Tools(con)
@@ -78,3 +83,9 @@ async def chat(req: ChatRequest):
 async def exercises(kas_grubu: str, ekipman: str | None = None, seviye: str | None = None):
     """Direct access to the exercise table (used by the UI's quick search)."""
     return tools.egzersiz_ara(kas_grubu, ekipman, seviye)
+
+
+# Serve the built UI (frontend/dist) from the same port, so one URL runs everything.
+DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if DIST.exists():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="ui")
