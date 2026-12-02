@@ -1,5 +1,6 @@
 """FitKoç API: UI -> this API -> fine-tuned model (Ollama) <-> tools (SQLite)."""
 import json
+import logging
 import time
 
 from fastapi import FastAPI, HTTPException
@@ -17,6 +18,7 @@ con = connect()
 tools = Tools(con)
 TOOL_SCHEMAS = json.loads((SEED / "tools.json").read_text(encoding="utf-8"))
 MAX_ROUNDS = 4
+log = logging.getLogger("fitkoc")
 
 
 class Message(BaseModel):
@@ -61,7 +63,8 @@ async def chat(req: ChatRequest):
         else:
             new_messages.append({"role": "assistant", "content": "Kanka bir şeyler ters gitti, tekrar dener misin?"})
     except Exception as e:  # Ollama down, model missing ...
-        raise HTTPException(502, f"model error: {e}") from e
+        log.exception("model call failed")
+        raise HTTPException(502, "Model şu an cevap veremiyor. Ollama açık mı?") from e
 
     answer = new_messages[-1].get("content", "")
     ms = int((time.time() - start) * 1000)
