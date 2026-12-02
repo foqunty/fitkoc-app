@@ -1,0 +1,172 @@
+{
+  "_aciklama": "beslenme_plani_olustur tool'unun veritabanı. gunluk_kalori hangi aralığa düşüyorsa o plan seçilir, ogun_sayisi'na göre öğün düzeni döner. 'kas_denge' ve 'kilo_ver' planları kullanıcının yazdığı planlardır; 'kilo_al' planı ile 3 ve 5 öğünlük düzenler onlardan türetildi. Kaloriler yaklaşıktır. Kalori ihtiyacı scripts/kalori.py (Mifflin-St Jeor) ile hesaplanır.",
+  "planlar": [
+    {
+      "id": "kilo_ver",
+      "kaynak": "kullanici",
+      "kalori_araligi": [
+        1000,
+        2099
+      ],
+      "yaklasik_kalori": 1950,
+      "not": "Salataya eklediğin yağı kaşıkla ölç. Günlük kardiyoyu aksatma.",
+      "ogunler": {
+        "3": {
+          "kahvalti": "2 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık, 1 küçük avuç badem",
+          "ogle": "1 dolu kâse nohut veya kuru fasulye (yaklaşık 200 g pişmiş), 5-6 yemek kaşığı pişmiş bulgur, 1 kâse yoğurt (200 g) ve salata, 1 elma veya portakal",
+          "aksam": "150 g tavuk, balık veya köfte, yarım tabak (150 g) sebze ve 1 orta boy patates (yaklaşık 150 g); yemekten 1-2 saat sonra 1 bardak kefir (200 ml)"
+        },
+        "4": {
+          "kahvalti": "2 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık",
+          "ogle": "1 dolu kâse nohut veya kuru fasulye (yaklaşık 200 g pişmiş), 5-6 yemek kaşığı pişmiş bulgur, 1 kâse yoğurt (200 g) ve salata",
+          "ara_ogun": "1 elma veya portakal, 1 bardak kefir (200 ml) ve 1 küçük avuç badem",
+          "aksam": "150 g tavuk, balık veya köfte, yarım tabak (150 g) sebze ve 1 orta boy patates (yaklaşık 150 g)"
+        },
+        "5": {
+          "kahvalti": "2 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık",
+          "kusluk": "1 elma veya portakal",
+          "ogle": "1 dolu kâse nohut veya kuru fasulye (yaklaşık 200 g pişmiş), 5-6 yemek kaşığı pişmiş bulgur, 1 kâse yoğurt (200 g) ve salata",
+          "ikindi": "1 bardak kefir (200 ml) ve 1 küçük avuç badem",
+          "aksam": "150 g tavuk, balık veya köfte, yarım tabak (150 g) sebze ve 1 orta boy patates (yaklaşık 150 g)"
+        }
+      }
+    },
+    {
+      "id": "kas_denge",
+      "kaynak": "kullanici",
+      "kalori_araligi": [
+        2100,
+        2999
+      ],
+      "yaklasik_kalori": 2450,
+      "not": "Kardiyoyu ihmal etme, en az 30 dakika. Antrenman dersten sonraysa muzu ve kefiri yanında götürebilirsin.",
+      "ogunler": {
+        "3": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık, 1 küçük avuç fındık",
+          "ogle": "150 g pişmiş tavuk, 1-1,5 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata, 1 muz",
+          "aksam": "150 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g) ve 1 porsiyon (200 g) sebze yemeği; yemekten 1-2 saat sonra 1 büyük bardak kefir (300 ml)"
+        },
+        "4": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık",
+          "ogle": "150 g pişmiş tavuk, 1-1,5 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata",
+          "ara_ogun": "1 muz, 1 büyük bardak kefir (300 ml) ve 1 küçük avuç fındık",
+          "aksam": "150 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g) ve 1 porsiyon (200 g) sebze yemeği"
+        },
+        "5": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 2 dilim tam buğday ekmeği, domates ve salatalık",
+          "kusluk": "1 muz",
+          "ogle": "150 g pişmiş tavuk, 1-1,5 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata",
+          "ikindi": "1 büyük bardak kefir (300 ml) ve 1 küçük avuç fındık",
+          "aksam": "150 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g) ve 1 porsiyon (200 g) sebze yemeği"
+        }
+      }
+    },
+    {
+      "id": "kilo_al",
+      "kaynak": "turetildi",
+      "kalori_araligi": [
+        3000,
+        5000
+      ],
+      "yaklasik_kalori": 3000,
+      "not": "Öğün atlama. Kilo artışı haftada 0,25-0,5 kg'ı geçmesin.",
+      "ogunler": {
+        "3": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 3 dilim tam buğday ekmeği, 1 tatlı kaşığı fıstık ezmesi, domates ve salatalık, 1 avuç fındık",
+          "ogle": "200 g pişmiş tavuk, 1,5-2 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata, 1 muz",
+          "aksam": "200 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g), 1 porsiyon (200 g) sebze yemeği ve 1 dilim ekmek; yemekten 1-2 saat sonra 1 büyük bardak kefir (300 ml) ve 2 tam buğday galeta"
+        },
+        "4": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 3 dilim tam buğday ekmeği, 1 tatlı kaşığı fıstık ezmesi, domates ve salatalık",
+          "ogle": "200 g pişmiş tavuk, 1,5-2 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata",
+          "ara_ogun": "1 muz, 1 büyük bardak kefir (300 ml), 1 avuç fındık ve 2 tam buğday galeta",
+          "aksam": "200 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g), 1 porsiyon (200 g) sebze yemeği ve 1 dilim ekmek"
+        },
+        "5": {
+          "kahvalti": "3 yumurtalı menemen, 50-60 g beyaz peynir, 3 dilim tam buğday ekmeği, 1 tatlı kaşığı fıstık ezmesi, domates ve salatalık",
+          "kusluk": "1 muz ve 2 tam buğday galeta",
+          "ogle": "200 g pişmiş tavuk, 1,5-2 su bardağı pişmiş bulgur, 1 kâse yoğurt (200 g) ve zeytinyağlı salata",
+          "ikindi": "1 büyük bardak kefir (300 ml) ve 1 avuç fındık",
+          "aksam": "200 g balık veya köfte, 1 büyük fırın patates (yaklaşık 250 g), 1 porsiyon (200 g) sebze yemeği ve 1 dilim ekmek"
+        }
+      }
+    }
+  ],
+  "ogun_sayisi_kurali": {
+    "2": "3 öğünlük düzen kullanılır; kahvaltı ve öğle tek öğünde birleştirilir.",
+    "3": "Ara öğündeki besinler ana öğünlere dağıtılır.",
+    "4": "Varsayılan düzen.",
+    "5": "Ara öğün ikiye bölünür: kuşluk ve ikindi.",
+    "6": "5 öğünlük düzen + yatmadan önce 1 kâse yoğurt (kilo verirken yarım kâse)."
+  },
+  "degisimler": {
+    "_aciklama": "haric_tut listesindeki her besin için plandaki ifade karşılığıyla değiştirilir (tek geçişte, en uzun ifade önce).",
+    "süt": {
+      "50-60 g beyaz peynir": "2 yemek kaşığı humus",
+      "yoğurt": "bitkisel yoğurt",
+      "kefir": "soya sütü"
+    },
+    "laktoz": {
+      "beyaz peynir": "laktozsuz peynir",
+      "yoğurt": "laktozsuz yoğurt",
+      "kefir": "laktozsuz kefir"
+    },
+    "gluten": {
+      "tam buğday ekmeği": "glutensiz ekmek",
+      "dilim ekmek": "dilim glutensiz ekmek",
+      "bulgur": "pirinç",
+      "tam buğday galeta": "pirinç patlağı"
+    },
+    "yumurta": {
+      "2 yumurtalı menemen": "lorlu sebze kavurma",
+      "3 yumurtalı menemen": "bol lorlu sebze kavurma"
+    },
+    "balık": {
+      "tavuk, balık veya köfte": "tavuk veya köfte",
+      "balık veya köfte": "köfte"
+    },
+    "kuruyemiş": {
+      "1 küçük avuç badem": "1 yemek kaşığı kabak çekirdeği",
+      "1 küçük avuç fındık": "1 yemek kaşığı kabak çekirdeği",
+      "1 avuç fındık": "1 yemek kaşığı kabak çekirdeği",
+      "1 tatlı kaşığı fıstık ezmesi": "1 tatlı kaşığı tahin"
+    }
+  },
+  "diyet_tipi_degisimleri": {
+    "vejetaryen": {
+      "150 g tavuk, balık veya köfte": "150 g mercimek köftesi veya 2 yumurtalı omlet",
+      "150 g pişmiş tavuk": "1 kâse (200 g) nohut yemeği",
+      "200 g pişmiş tavuk": "1 büyük kâse (300 g) nohut yemeği",
+      "150 g balık veya köfte": "150 g mercimek köftesi",
+      "200 g balık veya köfte": "200 g mercimek köftesi"
+    },
+    "vegan": {
+      "150 g tavuk, balık veya köfte": "150 g mercimek köftesi veya 150 g tofu",
+      "150 g pişmiş tavuk": "1 kâse (200 g) nohut yemeği",
+      "200 g pişmiş tavuk": "1 büyük kâse (300 g) nohut yemeği",
+      "150 g balık veya köfte": "150 g mercimek köftesi",
+      "200 g balık veya köfte": "200 g mercimek köftesi",
+      "2 yumurtalı menemen": "tofulu menemen (150 g tofu)",
+      "3 yumurtalı menemen": "tofulu menemen (200 g tofu)",
+      "50-60 g beyaz peynir": "2 yemek kaşığı humus",
+      "yoğurt": "bitkisel yoğurt",
+      "kefir": "soya sütü"
+    }
+  },
+  "esanlamlilar": {
+    "süt ürünleri": "süt",
+    "sut": "süt",
+    "laktozsuz": "laktoz",
+    "laktoz intoleransı": "laktoz",
+    "buğday": "gluten",
+    "glüten": "gluten",
+    "yumurtalar": "yumurta",
+    "balik": "balık",
+    "deniz ürünleri": "balık",
+    "kuruyemis": "kuruyemiş",
+    "fındık": "kuruyemiş",
+    "badem": "kuruyemiş",
+    "fıstık": "kuruyemiş",
+    "yer fıstığı": "kuruyemiş"
+  }
+}

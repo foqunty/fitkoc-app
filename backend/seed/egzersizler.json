@@ -1,0 +1,586 @@
+{
+  "_aciklama": "egzersiz_ara tool'unun veritabanı. seviye filtresi: baslangic -> baslangic, orta -> orta+baslangic, ileri -> ileri+orta; istenen seviye önce gelir.",
+  "egzersizler": [
+    {
+      "ad": "Şınav",
+      "kas_grubu": "gogus",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x8-15"
+    },
+    {
+      "ad": "Tezgâha dayanarak şınav",
+      "kas_grubu": "gogus",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x10-15"
+    },
+    {
+      "ad": "Dips",
+      "kas_grubu": "gogus",
+      "ekipman": "yok",
+      "seviye": "ileri",
+      "set": "3x6-10"
+    },
+    {
+      "ad": "Dambıl bench press",
+      "kas_grubu": "gogus",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Incline dumbbell press",
+      "kas_grubu": "gogus",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Dambıl fly",
+      "kas_grubu": "gogus",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x10-15"
+    },
+    {
+      "ad": "Bench press",
+      "kas_grubu": "gogus",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x6-10"
+    },
+    {
+      "ad": "Incline bench press",
+      "kas_grubu": "gogus",
+      "ekipman": "barbell",
+      "seviye": "ileri",
+      "set": "4x6-8"
+    },
+    {
+      "ad": "Makinede chest press",
+      "kas_grubu": "gogus",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Pec deck",
+      "kas_grubu": "gogus",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Cable crossover",
+      "kas_grubu": "gogus",
+      "ekipman": "kablo",
+      "seviye": "orta",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Lastikle göğüs press",
+      "kas_grubu": "gogus",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Barfiks",
+      "kas_grubu": "sirt",
+      "ekipman": "yok",
+      "seviye": "ileri",
+      "set": "3x5-8"
+    },
+    {
+      "ad": "Masa altında ters row",
+      "kas_grubu": "sirt",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Superman",
+      "kas_grubu": "sirt",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Tek kol dambıl row",
+      "kas_grubu": "sirt",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x10-12/kol"
+    },
+    {
+      "ad": "Dambıl pullover",
+      "kas_grubu": "sirt",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Barbell row",
+      "kas_grubu": "sirt",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x6-10"
+    },
+    {
+      "ad": "Deadlift",
+      "kas_grubu": "sirt",
+      "ekipman": "barbell",
+      "seviye": "ileri",
+      "set": "3x4-6"
+    },
+    {
+      "ad": "Lat pulldown",
+      "kas_grubu": "sirt",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Göğüs destekli row",
+      "kas_grubu": "sirt",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Seated cable row",
+      "kas_grubu": "sirt",
+      "ekipman": "kablo",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Face pull",
+      "kas_grubu": "sirt",
+      "ekipman": "kablo",
+      "seviye": "orta",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Lastikle row",
+      "kas_grubu": "sirt",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Vücut ağırlığıyla squat",
+      "kas_grubu": "bacak",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Lunge",
+      "kas_grubu": "bacak",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x10/bacak"
+    },
+    {
+      "ad": "Calf raise",
+      "kas_grubu": "bacak",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x12-20"
+    },
+    {
+      "ad": "Bulgarian split squat",
+      "kas_grubu": "bacak",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x8-10/bacak"
+    },
+    {
+      "ad": "Pistol squat",
+      "kas_grubu": "bacak",
+      "ekipman": "yok",
+      "seviye": "ileri",
+      "set": "3x3-5/bacak"
+    },
+    {
+      "ad": "Goblet squat",
+      "kas_grubu": "bacak",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x8-10"
+    },
+    {
+      "ad": "Dambılla Romanian deadlift",
+      "kas_grubu": "bacak",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x8-10"
+    },
+    {
+      "ad": "Back squat",
+      "kas_grubu": "bacak",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x5-8"
+    },
+    {
+      "ad": "Barbell hip thrust",
+      "kas_grubu": "bacak",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Leg press",
+      "kas_grubu": "bacak",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Leg curl",
+      "kas_grubu": "bacak",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x10-15"
+    },
+    {
+      "ad": "Leg extension",
+      "kas_grubu": "bacak",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Cable pull-through",
+      "kas_grubu": "bacak",
+      "ekipman": "kablo",
+      "seviye": "orta",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Lastikle glute bridge",
+      "kas_grubu": "bacak",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Pike şınav",
+      "kas_grubu": "omuz",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x6-10"
+    },
+    {
+      "ad": "Dambıl shoulder press",
+      "kas_grubu": "omuz",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Lateral raise",
+      "kas_grubu": "omuz",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x12-20"
+    },
+    {
+      "ad": "Arnold press",
+      "kas_grubu": "omuz",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x8-10"
+    },
+    {
+      "ad": "Overhead press",
+      "kas_grubu": "omuz",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x5-8"
+    },
+    {
+      "ad": "Makinede shoulder press",
+      "kas_grubu": "omuz",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Reverse pec deck",
+      "kas_grubu": "omuz",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x12-20"
+    },
+    {
+      "ad": "Kabloyla lateral raise",
+      "kas_grubu": "omuz",
+      "ekipman": "kablo",
+      "seviye": "orta",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Lastikle face pull",
+      "kas_grubu": "omuz",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x15"
+    },
+    {
+      "ad": "Bench dips",
+      "kas_grubu": "kol",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Elmas şınav",
+      "kas_grubu": "kol",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x6-10"
+    },
+    {
+      "ad": "Dumbbell curl",
+      "kas_grubu": "kol",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x10-15"
+    },
+    {
+      "ad": "Hammer curl",
+      "kas_grubu": "kol",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Overhead triceps extension",
+      "kas_grubu": "kol",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Barbell curl",
+      "kas_grubu": "kol",
+      "ekipman": "barbell",
+      "seviye": "orta",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Close grip bench press",
+      "kas_grubu": "kol",
+      "ekipman": "barbell",
+      "seviye": "ileri",
+      "set": "3x6-8"
+    },
+    {
+      "ad": "Makinede biceps curl",
+      "kas_grubu": "kol",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Triceps pushdown",
+      "kas_grubu": "kol",
+      "ekipman": "kablo",
+      "seviye": "baslangic",
+      "set": "3x10-15"
+    },
+    {
+      "ad": "Kabloyla curl",
+      "kas_grubu": "kol",
+      "ekipman": "kablo",
+      "seviye": "baslangic",
+      "set": "3x10-12"
+    },
+    {
+      "ad": "Lastikle curl",
+      "kas_grubu": "kol",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x15"
+    },
+    {
+      "ad": "Plank",
+      "kas_grubu": "karin",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x30-45 sn"
+    },
+    {
+      "ad": "Side plank",
+      "kas_grubu": "karin",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "2x20-40 sn/taraf"
+    },
+    {
+      "ad": "Dead bug",
+      "kas_grubu": "karin",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x10/taraf"
+    },
+    {
+      "ad": "Bisiklet crunch",
+      "kas_grubu": "karin",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x15/taraf"
+    },
+    {
+      "ad": "Asılı bacak kaldırma",
+      "kas_grubu": "karin",
+      "ekipman": "yok",
+      "seviye": "ileri",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Dambılla Russian twist",
+      "kas_grubu": "karin",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x12/taraf"
+    },
+    {
+      "ad": "Makinede crunch",
+      "kas_grubu": "karin",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Kabloyla crunch",
+      "kas_grubu": "karin",
+      "ekipman": "kablo",
+      "seviye": "orta",
+      "set": "3x12-15"
+    },
+    {
+      "ad": "Pallof press",
+      "kas_grubu": "karin",
+      "ekipman": "lastik",
+      "seviye": "orta",
+      "set": "3x10/taraf"
+    },
+    {
+      "ad": "Mountain climber",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x30 sn"
+    },
+    {
+      "ad": "Jumping jack",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "3x40 sn"
+    },
+    {
+      "ad": "Burpee",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "3x8-12"
+    },
+    {
+      "ad": "Farmer walk",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "dambil",
+      "seviye": "baslangic",
+      "set": "3x30-40 m"
+    },
+    {
+      "ad": "Dambıl thruster",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "dambil",
+      "seviye": "orta",
+      "set": "3x8-10"
+    },
+    {
+      "ad": "Dambıl clean and press",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "dambil",
+      "seviye": "ileri",
+      "set": "3x6-8"
+    },
+    {
+      "ad": "Power clean",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "barbell",
+      "seviye": "ileri",
+      "set": "4x3"
+    },
+    {
+      "ad": "Lastikle squat to row",
+      "kas_grubu": "tum_vucut",
+      "ekipman": "lastik",
+      "seviye": "baslangic",
+      "set": "3x12"
+    },
+    {
+      "ad": "Tempolu yürüyüş",
+      "kas_grubu": "kardiyo",
+      "ekipman": "yok",
+      "seviye": "baslangic",
+      "set": "30-45 dk"
+    },
+    {
+      "ad": "İp atlama",
+      "kas_grubu": "kardiyo",
+      "ekipman": "yok",
+      "seviye": "orta",
+      "set": "10 tur x 1 dk, 30 sn ara"
+    },
+    {
+      "ad": "Koşu interval",
+      "kas_grubu": "kardiyo",
+      "ekipman": "yok",
+      "seviye": "ileri",
+      "set": "8 tur: 30 sn sprint + 90 sn yürüyüş"
+    },
+    {
+      "ad": "Eğimli koşu bandı yürüyüşü",
+      "kas_grubu": "kardiyo",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "20-30 dk"
+    },
+    {
+      "ad": "Sabit bisiklet",
+      "kas_grubu": "kardiyo",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "20-30 dk"
+    },
+    {
+      "ad": "Eliptik",
+      "kas_grubu": "kardiyo",
+      "ekipman": "makine",
+      "seviye": "baslangic",
+      "set": "20-30 dk"
+    },
+    {
+      "ad": "Kürek makinesi",
+      "kas_grubu": "kardiyo",
+      "ekipman": "makine",
+      "seviye": "orta",
+      "set": "15-20 dk"
+    },
+    {
+      "ad": "Merdiven makinesi",
+      "kas_grubu": "kardiyo",
+      "ekipman": "makine",
+      "seviye": "orta",
+      "set": "15-20 dk"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "egzersiz_ara",
+      "description": "Kas grubuna, ekipmana ve seviyeye göre egzersiz veritabanında arama yapar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kas_grubu": {
+            "type": "string",
+            "enum": [
+              "gogus",
+              "sirt",
+              "bacak",
+              "omuz",
+              "kol",
+              "karin",
+              "tum_vucut",
+              "kardiyo"
+            ]
+          },
+          "ekipman": {
+            "type": "string",
+            "enum": [
+              "yok",
+              "dambil",
+              "barbell",
+              "makine",
+              "kablo",
+              "lastik"
+            ]
+          },
+          "seviye": {
+            "type": "string",
+            "enum": [
+              "baslangic",
+              "orta",
+              "ileri"
+            ]
+          }
+        },
+        "required": [
+          "kas_grubu"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "antrenman_programi_olustur",
+      "description": "Haftalık gün sayısına göre antrenman programı oluşturur. Hedef, seviye, ortam, ekipman ve günler verilirse program onlara göre uyarlanır.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hedef": {
+            "type": "string",
+            "enum": [
+              "kas_kazanimi",
+              "yag_yakimi",
+              "kondisyon",
+              "guc"
+            ]
+          },
+          "gun_sayisi": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "seviye": {
+            "type": "string",
+            "enum": [
+              "baslangic",
+              "orta",
+              "ileri"
+            ]
+          },
+          "ortam": {
+            "type": "string",
+            "enum": [
+              "salon",
+              "ev"
+            ]
+          },
+          "seans_dakika": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 180
+          },
+          "gunler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kullanıcının spora gidebildiği günler, ör. [\"salı\", \"cuma\"]"
+          },
+          "ekipman": {
+            "type": "string",
+            "enum": [
+              "yok",
+              "dambil",
+              "barbell",
+              "makine",
+              "kablo",
+              "lastik"
+            ]
+          }
+        },
+        "required": [
+          "gun_sayisi"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "kalori_hesapla",
+      "description": "Kişinin bilgilerine göre günlük kalori ihtiyacını ve makro dağılımını (protein, karbonhidrat, yağ) hesaplar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cinsiyet": {
+            "type": "string",
+            "enum": [
+              "erkek",
+              "kadin"
+            ]
+          },
+          "yas": {
+            "type": "integer",
+            "minimum": 14,
+            "maximum": 90
+          },
+          "boy_cm": {
+            "type": "number",
+            "minimum": 120,
+            "maximum": 230
+          },
+          "kilo_kg": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 250
+          },
+          "aktivite": {
+            "type": "string",
+            "enum": [
+              "hareketsiz",
+              "az",
+              "orta",
+              "yuksek"
+            ]
+          },
+          "hedef": {
+            "type": "string",
+            "enum": [
+              "kilo_ver",
+              "koru",
+              "kilo_al"
+            ]
+          }
+        },
+        "required": [
+          "cinsiyet",
+          "yas",
+          "boy_cm",
+          "kilo_kg",
+          "aktivite",
+          "hedef"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "beslenme_plani_olustur",
+      "description": "Günlük kalori hedefine ve tercihlere göre örnek günlük beslenme planı oluşturur.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "gunluk_kalori": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 5000
+          },
+          "ogun_sayisi": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 6
+          },
+          "diyet_tipi": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "vejetaryen",
+              "vegan"
+            ]
+          },
+          "haric_tut": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "gunluk_kalori"
+        ]
+      }
+    }
+  }
+]
