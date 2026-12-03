@@ -77,10 +77,6 @@ cd backend && .venv/bin/python -m pytest -q
 
 ## Demo
 
-![FitKoç demo: calorie question → kalori_hesapla → answer, then "süt dokunuyor" → beslenme_plani_olustur with haric_tut: süt → dairy-free plan](docs/demo.gif)
-
-Recorded on a MacBook (Apple M4) with the fine-tuned Qwen GGUF in Ollama; each turn takes 4–10 s. The grey cards show the tool call and, when opened, the result from SQLite.
-
 Portfolio page with the evaluation: [foqunty.github.io/#/fine-tune](https://foqunty.github.io/#/fine-tune)
 
 ## Limitations
