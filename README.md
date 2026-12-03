@@ -67,6 +67,17 @@ Tests (the model is replaced by a fake, the tools and database are real):
 cd backend && .venv/bin/python -m pytest -q
 ```
 
+## Live demo: why Cloudflare Tunnel
+
+The live demo runs on my laptop and is shared with a [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/do-more-with-tunnels/trycloudflare/) (`./start.sh --share`). I chose this because the project has a zero-cost rule and the model needs about 4–5 GB of RAM:
+
+- **Free app hosts are too small.** Render, Railway, Vercel and Koyeb free tiers give 512 MB–1 GB of RAM; the 2.5 GB GGUF does not fit.
+- **Free cloud VMs ask for a credit card** (Oracle, Google Cloud, AWS), which I did not want to use.
+- **Hugging Face Spaces that run code need a paid plan.** Only static Spaces are free; Docker and Gradio Spaces require PRO. A ready Docker setup for a paid Space is in [`space/`](space/) (llama.cpp on CPU).
+- **A quick tunnel needs no account and no open ports.** The model keeps running on my Mac with Ollama (3–10 s per answer on an M4) and Cloudflare forwards HTTPS requests to it.
+
+Trade-offs: the link only works while my laptop is on and `start.sh --share` is running, and it changes every time the tunnel restarts. The portfolio page reads the current link from a file only I can publish, so nobody can point it at another server.
+
 ## API
 
 | Method | Path | |
