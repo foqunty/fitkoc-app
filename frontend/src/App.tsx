@@ -83,11 +83,8 @@ export default function App() {
     <div className="app">
       <header>
         <div className="brand">
-          <span className="logo">FK</span>
-          <div>
-            <h1>FitKoç</h1>
-            <p>Antrenman ve beslenme koçun</p>
-          </div>
+          <h1 className="wordmark" aria-label="FitKoç">Fi<span className="tilt">t</span>Koç</h1>
+          <p>Antrenman ve beslenme koçun</p>
         </div>
         <div className="meta">
           <span className={model ? 'badge ok' : 'badge off'} title={model || 'API kapalı'}>

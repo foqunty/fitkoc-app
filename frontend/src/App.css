@@ -19,14 +19,15 @@ header {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.logo {
-  display: grid; place-items: center;
-  width: 40px; height: 40px; border-radius: 12px;
-  background: var(--accent); color: var(--accent-ink);
-  font-weight: 800; letter-spacing: -0.5px;
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.wordmark {
+  margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; line-height: 1;
+  color: var(--fg);
 }
-h1 { font-size: 18px; margin: 0; }
+.wordmark .tilt {
+  display: inline-block; color: var(--accent);
+  transform: rotate(-14deg) translateY(-1px); margin: 0 1px;
+}
 header p { margin: 0; font-size: 13px; color: var(--muted); }
 .meta { display: flex; align-items: center; gap: 8px; }
 .badge {
