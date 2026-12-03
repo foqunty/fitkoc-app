@@ -6,7 +6,7 @@ the same kind of results it was trained on.
 import json
 import re
 
-from .restrictions import _kisitlari_uygula
+from .restrictions import _YASAK, BILINEN_KISITLAR, _kisitlari_uygula
 
 LEVEL_RANK = {"baslangic": 0, "orta": 1, "ileri": 2}
 DEFAULT_DAYS = {
@@ -133,7 +133,7 @@ class Tools:
             syn = self.con.execute("SELECT canonical FROM synonyms WHERE word=?", (k,)).fetchone()
             k = syn["canonical"] if syn else k
             rows = self.con.execute("SELECT original, replacement FROM substitutions WHERE kind='food' AND key=?", (k,)).fetchall()
-            if rows:
+            if rows or k in _YASAK:
                 table.update({r["original"]: r["replacement"] for r in rows})
                 applied.append(k)
             else:
@@ -151,10 +151,16 @@ class Tools:
             out["uygulanan_degisimler"] = applied
         if unknown:
             out["uyari"] = "Şunlar için hazır değişim yok, planda geçiyorsa çıkar: " + ", ".join(unknown)
-        if left:
+        if unknown or left:  # never hand out a menu that may contain what the user cannot eat
+            out.pop("ogunler")
             out["kisitlara_uygun"] = False
-            out["uyari"] = ((out["uyari"] + " ") if "uyari" in out else "") + \
-                "Bu malzemeler kısıtlarına uymuyor, yerine uygun bir şey koy: " + "; ".join(left)
+            why = []
+            if unknown:
+                why.append(", ".join(unknown) + " için doğrulanmış bir değişimim yok")
+            if left:
+                why.append("kısıtlarına uymayan malzeme kaldı (" + "; ".join(left) + ")")
+            out["uyari"] = ("Menü vermiyorum: " + " ve ".join(why) + ". Tanıdığım kısıtlar: "
+                            + ", ".join(BILINEN_KISITLAR) + ". Başka bir alerjin varsa bir diyetisyene danış.")
         return out
 
     def run(self, name, args):

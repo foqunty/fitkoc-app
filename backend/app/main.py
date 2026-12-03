@@ -1,5 +1,6 @@
 """FitCoach API: UI -> this API -> fine-tuned model (Ollama) <-> tools (SQLite)."""
 import json
+import re
 import logging
 import os
 import time
@@ -10,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import llm
+from . import grounding, llm
 from .db import SEED, connect
 from .tools import Tools
 
@@ -22,6 +23,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", 
 con = connect()
 tools = Tools(con)
 TOOL_SCHEMAS = json.loads((SEED / "tools.json").read_text(encoding="utf-8"))
+SCHEMA_BY_NAME = {t["function"]["name"]: t["function"] for t in TOOL_SCHEMAS}
 MAX_ROUNDS = 4
 log = logging.getLogger("fitkoc")
 
@@ -40,6 +42,23 @@ class ChatRequest(BaseModel):
 @app.get("/api/health")
 async def health():
     return {"ok": True, "model": llm.MODEL}
+
+
+_DIET_WORDS = {"vegan": r"\bvegan", "vejetaryen": r"\bvejetaryen|\bvejeteryan"}
+
+
+def diet_guard(name, args, history):
+    """The model sometimes leaves out diyet_tipi although the user said "veganım" (and then calls the
+    meat menu vegan). If the user's own messages name exactly one diet type, not negated, and the call
+    has none, add it. Returned as a note so the UI shows that the app, not the model, set it."""
+    if name != "beslenme_plani_olustur" or args.get("diyet_tipi") not in (None, "", "normal"):
+        return args, None
+    text = " ".join(m.get("content") or "" for m in history if m["role"] == "user").lower()
+    found = [d for d, pat in _DIET_WORDS.items()
+             if re.search(pat, text) and not re.search(rf"({pat})\w*\s+değil", text)]
+    if len(found) != 1:
+        return args, None
+    return dict(args, diyet_tipi=found[0]), f"diyet_tipi={found[0]} uygulama ekledi (kullanıcı mesajında geçiyor, model göndermedi)"
 
 
 @app.post("/api/chat")
@@ -62,8 +81,17 @@ async def chat(req: ChatRequest):
             new_messages.append(msg)
             for c in calls:
                 f = c["function"]
-                result = tools.run(f["name"], f["arguments"])
-                trace.append({"tool": f["name"], "arguments": f["arguments"], "result": result})
+                args, note = diet_guard(f["name"], f["arguments"], history)
+                notes = [note] if note else []
+                schema = SCHEMA_BY_NAME.get(f["name"])
+                missing = []
+                if schema:
+                    args, missing, gnote = grounding.check_call(f["name"], args, schema, history + new_messages)
+                    notes += [gnote] if gnote else []
+                f["arguments"] = args  # the model's context shows the call that really ran
+                result = grounding.missing_result(missing) if missing else tools.run(f["name"], args)
+                trace.append({"tool": f["name"], "arguments": args, "result": result,
+                              **({"guard": "; ".join(notes)} if notes else {})})
                 new_messages.append({"role": "tool", "name": f["name"], "content": json.dumps(result, ensure_ascii=False)})
         else:
             new_messages.append({"role": "assistant", "content": "Kanka bir şeyler ters gitti, tekrar dener misin?"})
@@ -72,11 +100,21 @@ async def chat(req: ChatRequest):
         raise HTTPException(502, "Model şu an cevap veremiyor. Ollama açık mı?") from e
 
     answer = new_messages[-1].get("content", "")
+    withheld = [t["result"] for t in trace if isinstance(t["result"], dict) and t["result"].get("kisitlara_uygun") is False]
+    if withheld:  # no menu came back: show the tool's own explanation, not a text the model may fill with guesses
+        answer = withheld[-1]["uyari"]
+        new_messages[-1] = {"role": "assistant", "content": answer}
+    answer_warnings = [] if withheld else [
+        "Bu cevaptaki şu değerler ne senin mesajında ne de araç sonucunda var, dikkate alma: " + ", ".join(nums)
+        for nums in [grounding.unsupported_numbers(answer, history + new_messages)] if nums]
+    answer_warnings += [n for t in trace if t["tool"] == "beslenme_plani_olustur"
+                        for n in [grounding.calorie_gap_note(answer, t["result"])] if n]
     ms = int((time.time() - start) * 1000)
     con.execute("INSERT INTO chat_log (user_message, tool_calls_json, answer, model, ms) VALUES (?,?,?,?,?)",
                 (history[-1]["content"], json.dumps(trace, ensure_ascii=False), answer, llm.MODEL, ms))
     con.commit()
-    return {"answer": answer, "messages": new_messages, "trace": trace, "model": llm.MODEL, "ms": ms}
+    return {"answer": answer, "messages": new_messages, "trace": trace, "model": llm.MODEL, "ms": ms,
+            "answer_warnings": answer_warnings}
 
 
 @app.get("/api/exercises")

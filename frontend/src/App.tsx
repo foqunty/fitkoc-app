@@ -3,8 +3,8 @@ import './App.css'
 
 type ToolCall = { type: 'function'; function: { name: string; arguments: Record<string, unknown> } }
 type Message = { role: 'user' | 'assistant' | 'tool'; content?: string; tool_calls?: ToolCall[]; name?: string }
-type Trace = { tool: string; arguments: Record<string, unknown>; result: unknown }
-type Turn = { user: string; answer?: string; trace: Trace[]; ms?: number; error?: string }
+type Trace = { tool: string; arguments: Record<string, unknown>; result: unknown; guard?: string }
+type Turn = { user: string; answer?: string; trace: Trace[]; ms?: number; error?: string; answerWarnings?: string[] }
 
 const EXAMPLES = [
   'Kral haftada 3 gün salona gidicem, yeni başlıyorum. Program yazar mısın?',
@@ -20,6 +20,15 @@ const TOOL_LABELS: Record<string, string> = {
   beslenme_plani_olustur: 'Beslenme planı',
 }
 
+// A tool warning (unknown allergen, menu withheld, 7 training days) is shown in the chat itself,
+// not only inside the collapsed tool card, so the user cannot miss it.
+function warnings(trace: Trace[]): string[] {
+  return trace.flatMap(x => {
+    const r = x.result as { uyari?: unknown } | null
+    return r && typeof r === 'object' && typeof r.uyari === 'string' ? [r.uyari] : []
+  })
+}
+
 function ToolCard({ t }: { t: Trace }) {
   const [open, setOpen] = useState(false)
   return (
@@ -30,6 +39,7 @@ function ToolCard({ t }: { t: Trace }) {
         <code className="tool-args">{JSON.stringify(t.arguments)}</code>
         <span className="tool-toggle">{open ? 'gizle' : 'sonuç'}</span>
       </button>
+      {t.guard && <div className="tool-guard">{t.guard}</div>}
       {open && <pre className="tool-result">{JSON.stringify(t.result, null, 2)}</pre>}
     </div>
   )
@@ -66,7 +76,7 @@ export default function App() {
       const data = await r.json()
       if (!r.ok) throw new Error(data.detail ?? r.statusText)
       setHistory(h => [...h, userMsg, ...data.messages])
-      setTurns(t => t.map((x, i) => (i === t.length - 1 ? { ...x, answer: data.answer, trace: data.trace, ms: data.ms } : x)))
+      setTurns(t => t.map((x, i) => (i === t.length - 1 ? { ...x, answer: data.answer, trace: data.trace, ms: data.ms, answerWarnings: data.answer_warnings ?? [] } : x)))
     } catch (e) {
       setTurns(t => t.map((x, i) => (i === t.length - 1 ? { ...x, error: String(e) } : x)))
     } finally {
@@ -113,12 +123,18 @@ export default function App() {
             {t.trace.length > 0 && (
               <div className="tools">{t.trace.map((x, j) => <ToolCard key={j} t={x} />)}</div>
             )}
+            {warnings(t.trace).filter(w => w !== t.answer).map((w, j) => (
+              <div key={j} className="bubble warn" role="alert"><strong>Uyarı:</strong> {w}</div>
+            ))}
             {t.answer !== undefined && (
               <div className="bubble bot">
                 {t.answer}
                 {t.ms !== undefined && <span className="ms">{(t.ms / 1000).toFixed(1)} sn</span>}
               </div>
             )}
+            {(t.answerWarnings ?? []).map((w, j) => (
+              <div key={'a' + j} className="bubble warn" role="alert"><strong>Uyarı:</strong> {w}</div>
+            ))}
             {t.error && <div className="bubble error">Hata: {t.error}</div>}
             {t.answer === undefined && !t.error && <div className="bubble bot typing"><span /><span /><span /></div>}
           </div>

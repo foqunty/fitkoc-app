@@ -85,8 +85,21 @@ Trade-offs: the link only works while my laptop is on and `start.sh --share` is 
 | Method | Path | |
 |---|---|---|
 | `GET` | `/api/health` | backend status and model name |
-| `POST` | `/api/chat` | `{"messages": [...]}` → `{"answer", "trace", "messages", "ms"}` |
+| `POST` | `/api/chat` | `{"messages": [...]}` → `{"answer", "trace", "messages", "answer_warnings", "ms"}` |
 | `GET` | `/api/exercises?kas_grubu=sirt&seviye=orta` | direct exercise search |
+
+## Checks around the model
+
+The 4B model still makes things up sometimes, and there is no time to retrain it before the deadline, so the backend checks each step (`backend/app/grounding.py`, `main.py`):
+
+- **Invented required values** (age, height, weight, sex, days per week, calorie target that the user never gave): the tool is not run. The model gets "the user did not give X, ask first", and asks. Example: "Kas yapmak istiyorum, program lazım" → the model sent `gun_sayisi=4`, the call was blocked, and the answer was "Haftada kaç gün gidebilirsin?".
+- **Invented optional values** (session length, meal count, weekdays): left out, so the tool uses its default.
+- **Diet the user named**: "Veganım" without `diyet_tipi=vegan` in the call → it is added.
+- **Allergies**: milk, lactose, egg, gluten, fish, nuts, soy, vegetarian and vegan are swapped out of the menu. For any other allergen, or a conflict that can't be fixed, the tool returns no menu, and the chat shows the tool's warning instead of the model's answer.
+- **Numbers in the answer**: calories or grams that are in no user message or tool result (also "2000 civarında" without a unit) are shown as a warning under the answer.
+- **Plan far from the target**: when the stored plan is more than 10 % off the calorie target and the answer doesn't say so, a note gives the difference.
+
+These are app checks, not something the model learned. The real fix is more training data (see `docs/v4_data_plan.md` in fitkoc-finetune).
 
 ## Demo
 
@@ -96,7 +109,7 @@ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-
 
 - Not medical advice: the model is trained to send injury, medication and illness questions to a doctor.
 - Runs locally; a 4B model on a laptop answers in a few seconds per turn. `./start.sh --share` gives a temporary public link while the laptop is on.
-- The fine-tuned model sometimes calls a tool before asking for missing details and fills them with guesses (see the evaluation).
+- The fine-tuned model sometimes calls a tool before asking for missing details and fills them with guesses (see the evaluation). The checks above stop those calls, but the model itself still tries.
 
 ## License
 
