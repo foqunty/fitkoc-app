@@ -4,7 +4,7 @@ A Turkish gym and nutrition assistant that runs on **my own fine-tuned model**. 
 
 The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitCoach tool-calling dataset — data, training and evaluation (base vs fine-tuned) are in [fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune#results).
 
-**▶ Live app: [richmond-license-stones-britain.trycloudflare.com](https://richmond-license-stones-britain.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
+**▶ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-rankings-sage.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
 
 ## Architecture
 
@@ -90,7 +90,7 @@ Trade-offs: the link only works while my laptop is on and `start.sh --share` is 
 
 ## Demo
 
-Live app: [richmond-license-stones-britain.trycloudflare.com](https://richmond-license-stones-britain.trycloudflare.com) (while my laptop is on). Portfolio page with the evaluation and a chat box: [foqunty.github.io/#/fine-tune](https://foqunty.github.io/#/fine-tune)
+Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-rankings-sage.trycloudflare.com) (while my laptop is on). Portfolio page with the evaluation and a chat box: [foqunty.github.io/#/fine-tune](https://foqunty.github.io/#/fine-tune)
 
 ## Limitations
 
