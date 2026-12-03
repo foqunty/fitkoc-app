@@ -11,7 +11,7 @@ The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitCoach tool-calli
 ```mermaid
 flowchart LR
     UI["React UI<br/>(Vite)"] -->|POST /api/chat| API["FastAPI backend"]
-    API -->|Qwen chat prompt, raw mode| LLM["Fine-tuned model<br/>fitkoc-qwen GGUF q4_k_m<br/>(Ollama)"]
+    API -->|Qwen chat prompt, raw mode| LLM["Fine-tuned model<br/>fitkoc-qwen-v4 GGUF q4_k_m<br/>(Ollama)"]
     LLM -->|"&lt;tool_call&gt;"| API
     API -->|SQL| DB[("SQLite<br/>exercises · programs<br/>meal plans · chat log")]
     DB -->|tool result| API
@@ -49,7 +49,7 @@ Step by step:
 
 ```bash
 # 1. the fine-tuned model (≈2.5 GB)
-ollama pull hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M
+ollama pull hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M
 
 # 2. backend → http://localhost:8000
 cd backend
@@ -110,7 +110,7 @@ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-
 
 - Not medical advice: the model is trained to send injury, medication and illness questions to a doctor.
 - Runs locally; a 4B model on a laptop answers in a few seconds per turn. `./start.sh --share` gives a temporary public link while the laptop is on.
-- The fine-tuned model sometimes calls a tool before asking for missing details and fills them with guesses (see the evaluation). The checks above stop those calls, but the model itself still tries.
+- The app runs **v4** (trained 2026-12-03 on the app's system prompt). v4 makes fewer unnecessary calls than v3 (26/79 vs 32/79 on the hand-written test set, base 5/79) but still sometimes calls a tool before asking and fills the gap with guesses (live: "program lazım" → `gun_sayisi: 4`). The checks above stop those calls, but the model itself still tries. v3 is still on Hugging Face: `FITKOC_MODEL=hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M ./start.sh`.
 
 ## License
 

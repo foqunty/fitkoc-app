@@ -3,7 +3,7 @@
 #                                      ./start.sh --share  (also prints a public Cloudflare link)
 set -e
 cd "$(dirname "$0")"
-MODEL="${FITKOC_MODEL:-hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M}"
+MODEL="${FITKOC_MODEL:-hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M}"
 
 curl -s localhost:11434/api/version >/dev/null || { echo "Ollama is not running. Open the Ollama app first."; exit 1; }
 ollama list | grep -q "${MODEL#hf.co/}" || ollama list | grep -q "$MODEL" || ollama pull "$MODEL"

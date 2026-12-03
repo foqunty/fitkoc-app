@@ -15,7 +15,7 @@ import httpx
 BACKEND = os.environ.get("FITKOC_LLM", "ollama")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 LLAMA_URL = os.environ.get("LLAMA_URL", "http://127.0.0.1:8080")
-MODEL = os.environ.get("FITKOC_MODEL", "hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M")
+MODEL = os.environ.get("FITKOC_MODEL", "hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M")
 TIMEOUT = float(os.environ.get("FITKOC_TIMEOUT", "600"))
 
 SYSTEM_PROMPT = (
