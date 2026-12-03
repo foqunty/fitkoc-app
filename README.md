@@ -1,8 +1,8 @@
-# FitKoç App
+# FitCoach App
 
 A Turkish gym and nutrition assistant that runs on **my own fine-tuned model**. You chat with it, it decides when to call a tool (workout program, exercise search, calorie calculator, meal plan), the backend runs the tool against a SQLite database and the model answers with the real result.
 
-The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitKoç tool-calling dataset — data, training and evaluation (base vs fine-tuned) are in [fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune#results).
+The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitCoach tool-calling dataset — data, training and evaluation (base vs fine-tuned) are in [fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune#results).
 
 **▶ Live app: [richmond-license-stones-britain.trycloudflare.com](https://richmond-license-stones-britain.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
 

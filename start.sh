@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command to run FitKoç locally:  ./start.sh          (UI + API on http://localhost:8000)
+# One command to run FitCoach locally:  ./start.sh          (UI + API on http://localhost:8000)
 #                                      ./start.sh --share  (also prints a public Cloudflare link)
 set -e
 cd "$(dirname "$0")"
@@ -16,7 +16,7 @@ ollama list | grep -q "${MODEL#hf.co/}" || ollama list | grep -q "$MODEL" || oll
 API=$!
 trap 'kill $API 2>/dev/null' EXIT
 sleep 2
-echo "FitKoç is running: http://localhost:8000"
+echo "FitCoach is running: http://localhost:8000"
 open http://localhost:8000 2>/dev/null || true
 
 if [ "$1" = "--share" ]; then

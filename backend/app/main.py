@@ -1,4 +1,4 @@
-"""FitKoç API: UI -> this API -> fine-tuned model (Ollama) <-> tools (SQLite)."""
+"""FitCoach API: UI -> this API -> fine-tuned model (Ollama) <-> tools (SQLite)."""
 import json
 import logging
 import os
@@ -14,7 +14,7 @@ from . import llm
 from .db import SEED, connect
 from .tools import Tools
 
-app = FastAPI(title="FitKoç API")
+app = FastAPI(title="FitCoach API")
 # the dev UI and the portfolio site (foqunty.github.io) may call the API from another origin
 ORIGINS = os.environ.get("FITKOC_ORIGINS", "http://localhost:5173,https://foqunty.github.io").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])

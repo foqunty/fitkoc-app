@@ -83,7 +83,7 @@ export default function App() {
     <div className="app">
       <header>
         <div className="brand">
-          <h1 className="wordmark" aria-label="FitKoç">Fi<span className="tilt">t</span>Koç</h1>
+          <h1 className="wordmark" aria-label="FitCoach">Fi<span className="tilt">t</span>Coach</h1>
           <p>Antrenman ve beslenme koçun</p>
         </div>
         <div className="meta">
