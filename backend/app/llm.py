@@ -11,8 +11,12 @@ import re
 
 import httpx
 
+# "ollama" (local) or "llamacpp" (llama-server, used in the Hugging Face Space)
+BACKEND = os.environ.get("FITKOC_LLM", "ollama")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+LLAMA_URL = os.environ.get("LLAMA_URL", "http://127.0.0.1:8080")
 MODEL = os.environ.get("FITKOC_MODEL", "hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M")
+TIMEOUT = float(os.environ.get("FITKOC_TIMEOUT", "600"))
 
 SYSTEM_PROMPT = (
     "Sen FitKoç adında bir spor salonu ve beslenme asistanısın. Kullanıcılara "
@@ -79,12 +83,17 @@ def parse(text):
 
 
 async def generate(prompt, client=None):
-    payload = {"model": MODEL, "prompt": prompt, "raw": True, "stream": False,
-               "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700, "stop": ["<|im_end|>"]}}
     own = client is None
-    client = client or httpx.AsyncClient(timeout=180)
+    client = client or httpx.AsyncClient(timeout=TIMEOUT)
     try:
-        r = await client.post(f"{OLLAMA_URL}/api/generate", json=payload)
+        if BACKEND == "llamacpp":
+            r = await client.post(f"{LLAMA_URL}/completion", json={
+                "prompt": prompt, "n_predict": 700, "temperature": 0, "stop": ["<|im_end|>"], "cache_prompt": True})
+            r.raise_for_status()
+            return r.json()["content"]
+        r = await client.post(f"{OLLAMA_URL}/api/generate", json={
+            "model": MODEL, "prompt": prompt, "raw": True, "stream": False,
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700, "stop": ["<|im_end|>"]}})
         r.raise_for_status()
         return r.json()["response"]
     finally:
