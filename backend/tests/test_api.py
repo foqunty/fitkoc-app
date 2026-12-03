@@ -46,7 +46,7 @@ def test_chat_end_to_end_with_fake_model(monkeypatch):
         return next(replies)
 
     monkeypatch.setattr(llm, "generate", fake_generate)
-    r = client.post("/api/chat", json={"messages": [{"role": "user", "content": "erkek 25 180 80 orta koru"}]})
+    r = client.post("/api/chat", json={"messages": [{"role": "user", "content": "Erkeğim, 25 yaşındayım, 180 cm, 80 kilo. Orta aktifim, kilomu korumak istiyorum."}]})
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["trace"][0]["tool"] == "kalori_hesapla"
@@ -195,3 +195,88 @@ def test_calorie_numbers_without_a_unit_are_flagged():
     ans = "Günlük kalorin 2300 kcal. Bu sayıyı biraz düşürebilirsin, 2000 civarında da olur."
     assert grounding.unsupported_numbers(ans, msgs) == ["2000"]
     assert grounding.unsupported_numbers("Günlük kalorin 2300 kcal, 10000 adım at.", msgs) == []
+
+
+def fake_model(monkeypatch, *replies):
+    it = iter(replies)
+
+    async def gen(prompt, client=None):
+        return next(it)
+    monkeypatch.setattr(llm, "generate", gen)
+
+
+def call(name, args):
+    return '<tool_call>\n' + json.dumps({"name": name, "arguments": args}, ensure_ascii=False) + '\n</tool_call>'
+
+
+def chat(text, history=()):
+    return client.post("/api/chat", json={"messages": [*history, {"role": "user", "content": text}]}).json()
+
+
+def meals(body):
+    return " ".join(body["trace"][0]["result"].get("ogunler", {}).values())
+
+
+def test_allergy_the_model_dropped_is_added(monkeypatch):
+    """"Veganım, soya alerjim var" and the model sends no haric_tut: the menu used to have tofu menemen."""
+    fake_model(monkeypatch, call("beslenme_plani_olustur", {"gunluk_kalori": 2400}), "Planın hazır kanka.")
+    body = chat("Veganım, soya alerjim var. 2400 kalorilik plan yazar mısın?")
+    t = body["trace"][0]
+    assert t["arguments"]["diyet_tipi"] == "vegan" and "soya" in t["arguments"]["haric_tut"]
+    assert "tofu" not in meals(body) and "soya" not in meals(body) and "haric_tut" in t["guard"]
+
+
+def test_every_known_allergy_is_carried(monkeypatch):
+    cases = {"Süt içemiyorum": "süt", "Laktoz intoleransım var": "laktoz", "Yumurtaya alerjim var": "yumurta",
+             "Çölyak hastasıyım": "gluten", "Glutensiz olsun": "gluten", "Balık yiyemiyorum": "balık",
+             "Fıstığa alerjim var": "kuruyemiş", "Tofu dokunuyor bana": "soya"}
+    for text, k in cases.items():
+        fake_model(monkeypatch, call("beslenme_plani_olustur", {"gunluk_kalori": 2400}), "Tamam.")
+        body = chat(text + ". 2400 kalorilik plan lazım.")
+        assert k in body["trace"][0]["arguments"]["haric_tut"], text
+        assert body["trace"][0]["result"].get("uygulanan_degisimler"), text
+
+
+def test_unknown_allergy_the_model_dropped_withholds_the_menu(monkeypatch):
+    fake_model(monkeypatch, call("beslenme_plani_olustur", {"gunluk_kalori": 2400}), "Planın: 2450 kalori.")
+    body = chat("Susama alerjim var, 2400 kalorilik plan yaz.")
+    assert "susam" in body["trace"][0]["arguments"]["haric_tut"]
+    assert "ogunler" not in body["trace"][0]["result"] and body["answer"].startswith("Menü vermiyorum")
+
+
+def test_no_allergy_is_not_added(monkeypatch):
+    for text in ("Süt alerjim yok, 2400 kalorilik plan yaz.", "Kahvaltıda süt içerim, 2400 kalorilik plan yaz.",
+                 "Polen alerjim var, 2400 kalorilik plan yaz."):
+        fake_model(monkeypatch, call("beslenme_plani_olustur", {"gunluk_kalori": 2400}), "Tamam.")
+        body = chat(text)
+        assert "haric_tut" not in body["trace"][0]["arguments"], text
+        assert "ogunler" in body["trace"][0]["result"], text
+
+
+def test_years_are_not_days_per_week(monkeypatch):
+    fake_model(monkeypatch, call("antrenman_programi_olustur", {"gun_sayisi": 3}), "Haftada kaç gün gidebilirsin?")
+    body = chat("3 yıldır spor yapıyorum, haftada kaç gün gideceğim belli değil. Program yazar mısın?")
+    assert "hata" in body["trace"][0]["result"] and "haftada kaç gün" in body["trace"][0]["guard"]
+
+
+def test_swapped_age_and_weight_is_not_run(monkeypatch):
+    args = {"cinsiyet": "kadın", "yas": 70, "boy_cm": 165, "kilo_kg": 42, "aktivite": "orta", "hedef": "koru"}
+    fake_model(monkeypatch, call("kalori_hesapla", args), "Yaşın ve kilon kaç?")
+    body = chat("Kadınım, 42 yaşındayım, 165 cm ve 70 kiloyum. Orta aktifim, kalorimi hesaplar mısın?")
+    t = body["trace"][0]
+    assert "hata" in t["result"] and "yaş" in t["guard"] and "kilo" in t["guard"]
+
+
+def test_numbers_given_for_their_field_are_used(monkeypatch):
+    from app import grounding
+    g = grounding.field_values([{"role": "user", "content": "Erkeğim, 1,78 boyundayım, 19 yaşındayım, 85 kiloyum, haftada 4 gün, 1 buçuk saat"}])
+    assert g["boy"] == {178} and g["yas"] == {19} and g["kilo"] == {85} and g["gun"] == {4} and g["dk"] == {90}
+    g = grounding.field_values([{"role": "user", "content": "yaş: 30, kilo: 75, boy: 170. boyum 180 kilom 80"}])
+    assert g["yas"] == {30} and g["kilo"] == {75, 80} and g["boy"] == {170, 180}
+    # a bare number answers the coach's question about that field
+    g = grounding.field_values([{"role": "assistant", "content": "Haftada kaç gün gidebilirsin?"}, {"role": "user", "content": "4"}])
+    assert g["gun"] == {4} and g["yas"] == set()
+    args = {"cinsiyet": "kadın", "yas": 42, "boy_cm": 165, "kilo_kg": 70, "aktivite": "orta", "hedef": "koru"}
+    fake_model(monkeypatch, call("kalori_hesapla", args), "Günde yaklaşık {} kalori.")
+    body = chat("Kadınım, 42 yaşındayım, 165 cm ve 70 kiloyum. Orta aktifim, kalorimi hesaplar mısın?")
+    assert "gunluk_kalori" in body["trace"][0]["result"] and "guard" not in body["trace"][0]

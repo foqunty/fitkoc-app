@@ -61,6 +61,26 @@ def diet_guard(name, args, history):
     return dict(args, diyet_tipi=found[0]), f"diyet_tipi={found[0]} uygulama ekledi (kullanıcı mesajında geçiyor, model göndermedi)"
 
 
+SYNONYMS = json.loads((SEED / "beslenme_planlari.json").read_text(encoding="utf-8"))["esanlamlilar"]
+
+
+def restriction_guard(name, args, history):
+    """The model sometimes drops an allergy the user wrote ("Veganım, soya alerjim var" -> no haric_tut),
+    and the menu then has tofu without any warning. Every restriction and unknown allergen the user named
+    is added to haric_tut; an unknown one makes the tool refuse the menu."""
+    if name != "beslenme_plani_olustur":
+        return args, None
+    known, unknown = grounding.user_restrictions(history, SYNONYMS)
+    have = list(args.get("haric_tut") or [])
+    canon = {SYNONYMS.get(h.strip().lower(), h.strip().lower()) for h in have if isinstance(h, str)}
+    canon |= {grounding.fold(c) for c in canon}
+    add = [k for k in known + unknown if k not in canon and grounding.fold(k) not in canon]
+    if not add:
+        return args, None
+    return dict(args, haric_tut=have + add), ("haric_tut += " + ", ".join(add)
+                                               + " uygulama ekledi (kullanıcı mesajında geçiyor, model göndermedi)")
+
+
 @app.post("/api/chat")
 async def chat(req: ChatRequest):
     """One user turn: let the model call tools (up to MAX_ROUNDS) and return its answer."""
@@ -83,6 +103,8 @@ async def chat(req: ChatRequest):
                 f = c["function"]
                 args, note = diet_guard(f["name"], f["arguments"], history)
                 notes = [note] if note else []
+                args, note = restriction_guard(f["name"], args, history)
+                notes += [note] if note else []
                 schema = SCHEMA_BY_NAME.get(f["name"])
                 missing = []
                 if schema:
