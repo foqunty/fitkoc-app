@@ -2,7 +2,7 @@
 
 A Turkish gym and nutrition assistant that runs on **my own fine-tuned model**. You chat with it, it decides when to call a tool (workout program, exercise search, calorie calculator, meal plan), the backend runs the tool against a SQLite database and the model answers with the real result.
 
-The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitKoç tool-calling dataset — data, training and evaluation are in [fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune).
+The model is Qwen3-4B-Instruct fine-tuned with Unsloth on my FitKoç tool-calling dataset — data, training and evaluation (base vs fine-tuned) are in [fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune#results).
 
 ## Architecture
 
@@ -77,12 +77,17 @@ cd backend && .venv/bin/python -m pytest -q
 
 ## Demo
 
-_Demo video: coming soon._
+![FitKoç demo: calorie question → kalori_hesapla → answer, then "süt dokunuyor" → beslenme_plani_olustur with haric_tut: süt → dairy-free plan](docs/demo.gif)
+
+Recorded on a MacBook (Apple M4) with the fine-tuned Qwen GGUF in Ollama; each turn takes 4–10 s. The grey cards show the tool call and, when opened, the result from SQLite.
+
+Portfolio page with the evaluation: [foqunty.github.io/#/fine-tune](https://foqunty.github.io/#/fine-tune)
 
 ## Limitations
 
 - Not medical advice: the model is trained to send injury, medication and illness questions to a doctor.
-- Runs locally; a 4B model on a laptop answers in a few seconds per turn.
+- Runs locally; a 4B model on a laptop answers in a few seconds per turn. `./start.sh --share` gives a temporary public link while the laptop is on.
+- The fine-tuned model sometimes calls a tool before asking for missing details and fills them with guesses (see the evaluation).
 
 ## License
 
