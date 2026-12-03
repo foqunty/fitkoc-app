@@ -41,8 +41,7 @@ def connect():
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
-    if con.execute("SELECT COUNT(*) FROM exercises").fetchone()[0] == 0:
-        seed(con)
+    seed(con)  # tool tables are rebuilt from seed/ on every start, so a data fix reaches an old database; chat_log stays
     return con
 
 
@@ -50,7 +49,12 @@ def _load(name):
     return json.loads((SEED / name).read_text(encoding="utf-8"))
 
 
+STATIC_TABLES = ("exercises", "gym_programs", "home_templates", "substitutions", "goal_notes", "meal_plans", "synonyms")
+
+
 def seed(con):
+    for t in STATIC_TABLES:
+        con.execute(f"DELETE FROM {t}")
     ex = _load("egzersizler.json")["egzersizler"]
     con.executemany(
         "INSERT INTO exercises (name, muscle_group, equipment, level, sets) VALUES (?,?,?,?,?)",
