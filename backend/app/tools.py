@@ -1,10 +1,12 @@
-"""The four FitKoç tools, backed by SQLite (app/db.py).
+"""The four FitCoach tools, backed by SQLite (app/db.py).
 
 Same behaviour as scripts/fitkoc_tools.py in the dataset repo, so the model sees
 the same kind of results it was trained on.
 """
 import json
 import re
+
+from .restrictions import _kisitlari_uygula
 
 LEVEL_RANK = {"baslangic": 0, "orta": 1, "ileri": 2}
 DEFAULT_DAYS = {
@@ -139,6 +141,7 @@ class Tools:
         if table:
             pat = re.compile("|".join(re.escape(a) for a in sorted(table, key=len, reverse=True)))
             meals = {k: pat.sub(lambda m: table[m.group(0)], v) for k, v in meals.items()}
+        meals, left = _kisitlari_uygula(meals, applied)
         note = row["note"]
         if table and "kefir" in note:
             note = note.split(". ")[0] + "."
@@ -148,6 +151,10 @@ class Tools:
             out["uygulanan_degisimler"] = applied
         if unknown:
             out["uyari"] = "Şunlar için hazır değişim yok, planda geçiyorsa çıkar: " + ", ".join(unknown)
+        if left:
+            out["kisitlara_uygun"] = False
+            out["uyari"] = ((out["uyari"] + " ") if "uyari" in out else "") + \
+                "Bu malzemeler kısıtlarına uymuyor, yerine uygun bir şey koy: " + "; ".join(left)
         return out
 
     def run(self, name, args):

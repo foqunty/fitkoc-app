@@ -60,3 +60,35 @@ def test_chat_end_to_end_with_fake_model(monkeypatch):
 def test_rejects_non_user_last_message():
     r = client.post("/api/chat", json={"messages": [{"role": "assistant", "content": "x"}]})
     assert r.status_code == 400
+
+
+def test_diet_restrictions_hold_together():
+    """Egg -> curd cheese used to break a milk allergy; vegan + egg had the same bug."""
+    from app.restrictions import kisit_ihlalleri
+    t = main.tools
+    for kcal, diet, excl in ((2450, "normal", ["süt", "yumurta"]), (2450, "vegan", ["yumurta"]),
+                             (1900, "vejetaryen", ["yumurta"]), (2450, "vegan", ["laktoz"])):
+        plan = t.beslenme_plani_olustur(kcal, diyet_tipi=diet, haric_tut=excl)
+        text = " ".join(plan["ogunler"].values())
+        assert kisit_ihlalleri(text, excl + ([diet] if diet != "normal" else [])) == [], (diet, excl, text)
+        assert "kisitlara_uygun" not in plan
+
+
+def test_same_results_as_training_data():
+    """Every tool call of the training data gives its recorded result (needs the fitkoc-finetune checkout)."""
+    import pathlib
+    import pytest
+    data = pathlib.Path(os.environ.get("FITKOC_FINETUNE", pathlib.Path(__file__).resolve().parents[3] / "fitkoc-finetune")) / "data" / "sentetik.jsonl"
+    if not data.exists():
+        pytest.skip("fitkoc-finetune checkout not found")
+    n = 0
+    for line in data.read_text(encoding="utf-8").splitlines():
+        msgs = json.loads(line)["messages"]
+        for i, m in enumerate(msgs):
+            calls = m.get("tool_calls") or []
+            results = [x for x in msgs[i + 1:i + 1 + len(calls)] if x["role"] == "tool"]
+            for c, r in zip(calls, results):
+                f = c["function"]
+                assert main.tools.run(f["name"], f["arguments"]) == json.loads(r["content"]), f
+                n += 1
+    assert n == 217
