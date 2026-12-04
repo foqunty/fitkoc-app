@@ -58,6 +58,8 @@ ollama pull hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M                     # the m
 (cd backend && .venv/bin/python -m pytest -q)                           # tests (fake model, real tools + DB)
 ```
 
+![Terminal: the v4 model in Ollama, the API health check, 20 passing tests and one chat request where the model calls kalori_hesapla and answers with its numbers](docs/terminal_run.png)
+
 The database is created from `backend/seed/*.json` on first start. Another model: `FITKOC_MODEL=<name> ./start.sh` (v3: `hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M`).
 
 ## Checks around the model
