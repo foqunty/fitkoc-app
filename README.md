@@ -8,6 +8,7 @@
   <img alt="React" src="https://img.shields.io/badge/React-Vite-61dafb">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-SQLite-009688">
   <img alt="Ollama" src="https://img.shields.io/badge/Ollama-local-black">
+  <a href="https://github.com/foqunty/fitkoc-app/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/foqunty/fitkoc-app/actions/workflows/tests.yml/badge.svg"></a>
   <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
