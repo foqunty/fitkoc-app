@@ -6,6 +6,25 @@ type Message = { role: 'user' | 'assistant' | 'tool'; content?: string; tool_cal
 type Trace = { tool: string; arguments: Record<string, unknown>; result: unknown; guard?: string }
 type Turn = { user: string; answer?: string; trace: Trace[]; ms?: number; error?: string; answerWarnings?: string[] }
 
+// Highlight in the coach's answer: day / meal labels in bold, calories and grams in red.
+const LABEL = /^(?:(?:Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar|Kahvaltı|Öğle(?: yemeği)?|Akşam(?: yemeği)?|Ara öğün|\d+\. (?:gün|öğün))[^:\n]{0,40}:)/
+const NUM = /(\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+(?:[.,]\d+)?)?\s?(?:kcal|kalori|g)(?!\p{L}))/gu
+
+function Rich({ text }: { text: string }) {
+  return <>{text.split('\n').map((line, i) => {
+    const m = line.match(LABEL)
+    const head = m ? m[0] : ''
+    const rest = line.slice(head.length)
+    return (
+      <span key={i}>
+        {i > 0 && '\n'}
+        {head && <strong className="label">{head}</strong>}
+        {rest.split(NUM).map((part, j) => (j % 2 ? <span key={j} className="hl">{part}</span> : part))}
+      </span>
+    )
+  })}</>
+}
+
 const EXAMPLES = [
   'Kral haftada 3 gün salona gidicem, yeni başlıyorum. Program yazar mısın?',
   'Erkeğim 24 yaş 180 boy 78 kilo, haftada 4 gün spor yapıyorum. Kilomu korumak için kaç kalori almalıyım?',
@@ -97,9 +116,7 @@ export default function App() {
           <p>Antrenman ve beslenme koçun</p>
         </div>
         <div className="meta">
-          <span className={model ? 'badge ok' : 'badge off'} title={model || 'API kapalı'}>
-            {model ? model.replace('hf.co/foqunty/', '') : 'API bağlı değil'}
-          </span>
+          {!model && <span className="badge off">API bağlı değil</span>}
           {turns.length > 0 && <button className="ghost" onClick={reset}>Yeni sohbet</button>}
         </div>
       </header>
@@ -128,7 +145,7 @@ export default function App() {
             ))}
             {t.answer !== undefined && (
               <div className="bubble bot">
-                {t.answer}
+                <Rich text={t.answer} />
                 {t.ms !== undefined && <span className="ms">{(t.ms / 1000).toFixed(1)} sn</span>}
               </div>
             )}

@@ -100,3 +100,6 @@ main { flex: 1; padding: 24px 20px 120px; display: flex; flex-direction: column;
   background: var(--accent); color: var(--accent-ink); cursor: pointer;
 }
 .composer button:disabled { opacity: .45; cursor: default; }
+
+.bubble.bot .label { font-weight: 700; }
+.bubble.bot .hl { color: var(--danger); font-weight: 600; }
