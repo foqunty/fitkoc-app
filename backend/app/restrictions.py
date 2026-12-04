@@ -19,16 +19,16 @@ _YASAK = {
 _YASAK["vegan"] = "|".join([_YASAK["vejetaryen"], _SUT, _YASAK["yumurta"], r"\bbal\b"])
 _ON_EKLER = {"laktoz": r"laktozsuz \w+", "gluten": r"glutensiz \w+"}
 _YEDEK = {  # safe replacement when the first substitution breaks another restriction
-    "bol lorlu sebze kavurma": ["tofulu sebze kavurma (200 g tofu)", "nohutlu sebze kavurma (1 büyük kâse nohut)"],
-    "lorlu sebze kavurma": ["tofulu sebze kavurma (150 g tofu)", "nohutlu sebze kavurma (1 kâse nohut)"],
+    "bol lorlu sebze kavurma": ["tofulu sebze kavurma (200 g tofu)", "nohutlu sebze kavurma (1 büyük kase nohut)"],
+    "lorlu sebze kavurma": ["tofulu sebze kavurma (150 g tofu)", "nohutlu sebze kavurma (1 kase nohut)"],
     "150 g mercimek köftesi veya 2 yumurtalı omlet": "150 g mercimek köftesi",
     "laktozsuz yoğurt": "bitkisel yoğurt",
     "laktozsuz kefir": ["soya sütü", "yulaf sütü"],
     "laktozsuz peynir": "2 yemek kaşığı humus",
-    "tofulu menemen (150 g tofu)": "nohutlu sebze kavurma (1 kâse nohut)",
-    "tofulu menemen (200 g tofu)": "nohutlu sebze kavurma (1 büyük kâse nohut)",
-    "tofulu sebze kavurma (150 g tofu)": "nohutlu sebze kavurma (1 kâse nohut)",
-    "tofulu sebze kavurma (200 g tofu)": "nohutlu sebze kavurma (1 büyük kâse nohut)",
+    "tofulu menemen (150 g tofu)": "nohutlu sebze kavurma (1 kase nohut)",
+    "tofulu menemen (200 g tofu)": "nohutlu sebze kavurma (1 büyük kase nohut)",
+    "tofulu sebze kavurma (150 g tofu)": "nohutlu sebze kavurma (1 kase nohut)",
+    "tofulu sebze kavurma (200 g tofu)": "nohutlu sebze kavurma (1 büyük kase nohut)",
     "150 g mercimek köftesi veya 150 g tofu": "150 g mercimek köftesi",
     "soya sütü": "yulaf sütü",
 }

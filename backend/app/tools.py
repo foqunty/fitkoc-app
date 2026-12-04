@@ -119,7 +119,7 @@ class Tools:
             meals = {"kahvalti_ogle": m3["kahvalti"] + "; " + m3["ogle"], "aksam": m3["aksam"]}
         elif ogun_sayisi == 6:
             meals = dict(layouts["5"])
-            meals["gece"] = "yarım kâse yoğurt (100 g)" if row["id"] == "kilo_ver" else "1 kâse yoğurt (200 g)"
+            meals["gece"] = "yarım kase yoğurt (100 g)" if row["id"] == "kilo_ver" else "1 kase yoğurt (200 g)"
         else:
             meals = dict(layouts[str(ogun_sayisi)])
 
