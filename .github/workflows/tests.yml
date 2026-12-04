@@ -11,14 +11,21 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      FITKOC_FINETUNE: ${{ github.workspace }}/fitkoc-finetune
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the dataset repo (the tools must reproduce its 217 recorded results)
+        uses: actions/checkout@v4
+        with:
+          repository: foqunty/fitkoc-finetune
+          path: fitkoc-finetune
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - name: API tests (fake model, real tools + SQLite)
-        run: python -m pytest -q
+        run: python -m pytest -q -rs
 
   frontend:
     runs-on: ubuntu-latest
