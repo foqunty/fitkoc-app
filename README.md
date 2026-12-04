@@ -3,6 +3,7 @@
 <h3 align="center">Chat with my fine-tuned model — it calls real tools on SQLite and answers with the result</h3>
 
 <p align="center">
+  <a href="https://youtu.be/xyB6iJ6Rgkw"><img alt="Demo video" src="https://img.shields.io/badge/Demo-video-FF0000?logo=youtube&logoColor=white"></a>
   <a href="https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf"><img alt="Model" src="https://img.shields.io/badge/Model-fitkoc--qwen--v4-yellow?logo=huggingface"></a>
   <img alt="React" src="https://img.shields.io/badge/React-Vite-61dafb">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-SQLite-009688">
