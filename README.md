@@ -12,7 +12,7 @@
   <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
-<p align="center"><b><a href="https://bills-gamecube-char-cluster.trycloudflare.com">Live demo</a></b> · <a href="https://github.com/foqunty/fitkoc-finetune">Training and evaluation</a> · <a href="https://foqunty.github.io/#/fine-tune">Portfolio page</a></p>
+<p align="center"><b><a href="https://polyester-trials-movement-ntsc.trycloudflare.com">Live demo</a></b> · <a href="https://github.com/foqunty/fitkoc-finetune">Training and evaluation</a> · <a href="https://foqunty.github.io/#/fine-tune">Portfolio page</a></p>
 
 A Turkish gym and nutrition assistant running **FitCoach v4**, my Qwen3-4B fine-tune. The model decides when to call a tool (workout program, exercise search, calorie calculator, meal plan), the backend runs it on SQLite and the model answers with the real result.
 
